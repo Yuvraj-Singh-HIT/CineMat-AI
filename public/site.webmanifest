@@ -1,0 +1,16 @@
+{
+  "name": "CineMat AI",
+  "short_name": "CineMat",
+  "description": "AI-powered script generation and refinement tool for filmmakers and writers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
