@@ -1,10 +1,20 @@
 import { Header } from "@/components/header";
 import { ScriptEditor } from "@/components/script-editor";
+import { Chatbot } from "@/components/chatbot";
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-amber-100 to-amber-200 text-amber-900">
       <Header />
+      <div className="container mx-auto p-4">
+        {/* Navigation Tabs */}
+        <div className="flex gap-4 mb-8">
+          <a href="#script-editor" className="px-4 py-2 bg-amber-200 rounded-lg font-medium hover:bg-amber-300 transition-colors">Script Editor</a>
+          <a href="https://opal.google/?flow=drive:/18IQqUlWT36THB4qKQARPxoWbW7smWvHJ&shared&mode=app" target="_blank" rel="noopener noreferrer" className="px-4 py-2 bg-amber-200 rounded-lg font-medium hover:bg-amber-300 transition-colors">StoryBoard AI</a>
+          <a href="https://opal.google/?flow=drive:/1iDpWzHDqpdoLtRcbmQyZKmIorJGlnrt-&shared&mode=app" target="_blank" rel="noopener noreferrer" className="px-4 py-2 bg-amber-200 rounded-lg font-medium hover:bg-amber-300 transition-colors">Budget Pilot</a>
+          <a href="https://opal.google/?flow=drive:/1w-xIy8XLBECaOcZ4JBgU2iSvDMYjcgUw&shared&mode=app" target="_blank" rel="noopener noreferrer" className="px-4 py-2 bg-amber-200 rounded-lg font-medium hover:bg-amber-300 transition-colors">EcoProPlanner</a>
+        </div>
+      </div>
       
       {/* Hero Section */}
       <section className="relative h-screen overflow-hidden">
@@ -62,9 +72,63 @@ export default function Home() {
       {/* Main Content */}
       <main className="relative z-10 p-4 sm:p-6 md:p-8 lg:p-12">
         <div className="max-w-7xl mx-auto">
-          <ScriptEditor />
+          {/* AI Tools Section */}
+          <section className="mb-16">
+            <h2 className="text-3xl font-bold mb-8 text-center">Our AI Tools</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="backdrop-blur-xl bg-white/70 border border-amber-200/60 rounded-3xl p-6 shadow-lg">
+                <h3 className="text-xl font-semibold mb-4 text-amber-800">StoryBoard AI - Storyboarding & Pre-Visualization</h3>
+                <p className="text-amber-700">
+                  Build tools that help filmmakers plan scenes before shooting.
+                  <br /><br />
+                  <strong>Examples:</strong>
+                  <br />• AI-generated storyboards from scripts
+                  <br />• Scene visualization tools
+                  <br />• Shot planning, camera angle previews
+                  <br />• Digital rehearsals for actors or directors
+                  <br /><br />
+                  <strong>Goal:</strong> Help creators see the film before they shoot it.
+                </p>
+              </div>
+              <div className="backdrop-blur-xl bg-white/70 border border-amber-200/60 rounded-3xl p-6 shadow-lg">
+                <h3 className="text-xl font-semibold mb-4 text-amber-800">Budget Pilot - Budgeting & Cost Planning</h3>
+                <p className="text-amber-700">
+                  Films fail when budgets go out of control. Fix that.
+                  <br /><br />
+                  <strong>Examples:</strong>
+                  <br />• Script-to-budget estimators
+                  <br />• Cost breakdown tools for scenes
+                  <br />• Budget tracking dashboards
+                  <br />• Predictive cost overruns using AI
+                  <br /><br />
+                  <strong>Goal:</strong> Help filmmakers save money and avoid surprises.
+                </p>
+              </div>
+              <div className="backdrop-blur-xl bg-white/70 border border-amber-200/60 rounded-3xl p-6 shadow-lg">
+                <h3 className="text-xl font-semibold mb-4 text-amber-800">EcoProPlanner - Sustainability in Filmmaking</h3>
+                <p className="text-amber-700">
+                  Make film production smarter and greener.
+                  <br /><br />
+                  <strong>Examples:</strong>
+                  <br />• Tools to reduce waste on set
+                  <br />• Energy usage tracking
+                  <br />• Sustainable production planning
+                  <br />• Carbon footprint calculators for shoots
+                  <br /><br />
+                  <strong>Goal:</strong> Make filmmaking efficient, responsible, and future-ready.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="script-editor" className="mb-16">
+            <h2 className="text-3xl font-bold mb-8 text-center">Script Editor</h2>
+            <ScriptEditor />
+          </section>
+
         </div>
       </main>
+      <Chatbot />
     </div>
   );
 }

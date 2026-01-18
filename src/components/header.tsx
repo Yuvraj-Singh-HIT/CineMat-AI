@@ -3,6 +3,7 @@
 import { useState, memo } from "react";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
+import { GoogleSignIn } from "@/components/google-signin";
 import {
   Dialog,
   DialogContent,
@@ -112,10 +113,11 @@ export function Header() {
   return (
     <header className="flex items-center justify-between border-b p-4">
       <Logo />
-      <div className="flex gap-2">
+      <div className="flex items-center gap-4">
+        <GoogleSignIn />
         <Dialog open={isHelpOpen} onOpenChange={setIsHelpOpen}>
           <DialogTrigger asChild>
-            <Button variant="outline">
+            <Button variant="outline" className="px-4 py-2 bg-amber-200 rounded-lg font-medium hover:bg-amber-300 transition-colors">
               How to Use
             </Button>
           </DialogTrigger>
@@ -131,16 +133,6 @@ export function Header() {
             </ScrollArea>
           </DialogContent>
         </Dialog>
-        
-        <Button asChild variant="secondary">
-          <Link 
-            href="https://opal.google/?flow=drive:/18IQqUlWT36THB4qKQARPxoWbW7smWvHJ&shared&mode=app" 
-            target="_blank" 
-            rel="noopener noreferrer"
-          >
-            <span>StoryBoard AI</span>
-          </Link>
-        </Button>
       </div>
     </header>
   );
