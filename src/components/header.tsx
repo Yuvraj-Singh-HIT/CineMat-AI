@@ -22,13 +22,18 @@ const NAV_LINKS = [
   { href: "/", label: "Home", external: false },
   { href: "#script-editor", label: "Script Editor", external: false },
   {
-    href: "https://opal.google.com/?flow=drive:/18IQqUlWT36THB4qKQARPxoWbW7smWvHJ&shared&mode=app",
+    href: "https://opal.google/?flow=drive:/18IQqUlWT36THB4qKQARPxoWbW7smWvHJ&shared&mode=app",
     label: "StoryBoard AI",
     external: true
   },
   {
-    href: "https://opal.google.com/?flow=drive:/1iDpWzHDqpdoLtRcbmQyZKmIorJGlnrt-&shared&mode=app",
+    href: "https://opal.google/?flow=drive:/1iDpWzHDqpdoLtRcbmQyZKmIorJGlnrt-&shared&mode=app",
     label: "Budget Pilot",
+    external: true
+  },
+  {
+    href: "https://opal.google/?flow=drive:/1w-xIy8XLBECaOcZ4JBgU2iSvDMYjcgUw&shared&mode=app",
+    label: "EcoProPlanner",
     external: true
   },
 ] as const;
