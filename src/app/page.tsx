@@ -1,10 +1,31 @@
 'use client';
 
+import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { Header } from "@/components/header";
 import { ScriptEditor } from "@/components/script-editor";
 import { Chatbot } from "@/components/chatbot";
 
 export default function Home() {
+  const router = useRouter();
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const response = await fetch('/api/auth/session', {
+          credentials: 'include',
+        });
+        if (!response.ok) {
+          router.push('/signin');
+        }
+      } catch (error) {
+        console.error('Auth check failed:', error);
+        router.push('/signin');
+      }
+    };
+
+    checkAuth();
+  }, [router]);
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 via-amber-100 to-amber-200 text-amber-900">
       <Header />

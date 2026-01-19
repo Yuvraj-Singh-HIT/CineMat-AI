@@ -225,12 +225,12 @@ export function Header() {
 
   const handleSignOut = useCallback(async () => {
     try {
-      await fetch('/api/auth/signout', { 
+      await fetch('/api/auth/signout', {
         method: 'POST',
         credentials: 'include',
       });
       setIsAuthenticated(false);
-      window.location.href = '/';
+      window.location.href = '/signin';
     } catch (error) {
       console.error('Error signing out:', error);
     }
@@ -309,25 +309,16 @@ export function Header() {
             </Dialog>
 
             {/* Auth Button */}
-            {!isLoading && (
-              isAuthenticated ? (
-                <Button
-                  onClick={handleSignOut}
-                  variant="outline"
-                  size="sm"
-                  className="border-amber-300 text-amber-900 hover:bg-amber-50 hover:border-amber-400 transition-colors duration-200"
-                  aria-label="Sign out"
-                >
-                  Sign Out
-                </Button>
-              ) : (
-                <div 
-                  id="google-signin-button" 
-                  className="flex items-center" 
-                  role="button" 
-                  aria-label="Sign in with Google"
-                />
-              )
+            {!isLoading && isAuthenticated && (
+              <Button
+                onClick={handleSignOut}
+                variant="outline"
+                size="sm"
+                className="border-amber-300 text-amber-900 hover:bg-amber-50 hover:border-amber-400 transition-colors duration-200"
+                aria-label="Sign out"
+              >
+                Sign Out
+              </Button>
             )}
 
             {/* Mobile Menu Button */}
