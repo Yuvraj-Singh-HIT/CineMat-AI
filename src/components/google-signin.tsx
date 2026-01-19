@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 
 declare global {
   interface Window {
@@ -10,7 +11,9 @@ declare global {
           initialize: (config: {
             client_id: string;
             callback: (response: { credential: string }) => void;
+            auto_select?: boolean;
           }) => void;
+          prompt: () => void;
           renderButton: (element: HTMLElement, options: any) => void;
         };
       };
@@ -19,6 +22,8 @@ declare global {
 }
 
 export function GoogleSignIn() {
+  const router = useRouter();
+
   useEffect(() => {
     // Load the Google Identity Services API script
     const script = document.createElement('script');
@@ -31,28 +36,33 @@ export function GoogleSignIn() {
     script.onload = () => {
       if (window.google) {
         window.google.accounts.id.initialize({
-          client_id: process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '',
+          client_id: '620134045748-nmma6dputmh7tk3h4opdilpn4eh8i4hh.apps.googleusercontent.com',
           callback: handleCredentialResponse,
         });
 
-        // Render the button
-        window.google.accounts.id.renderButton(
-          document.getElementById('google-signin-button') as HTMLElement,
-          {
-            type: 'standard',
-            size: 'large',
-            theme: 'outline',
-            text: 'signin_with',
-            shape: 'rectangular',
-            logo_alignment: 'left',
-          }
-        );
+        // Render the sign-in button
+        const buttonElement = document.getElementById('google-signin-button');
+        if (buttonElement) {
+          window.google.accounts.id.renderButton(
+            buttonElement,
+            {
+              theme: 'outline',
+              size: 'large',
+              type: 'standard',
+              text: 'signin_with',
+              shape: 'rectangular',
+            }
+          );
+          buttonElement.style.display = 'block';
+        }
       }
     };
 
     return () => {
       // Clean up
-      document.body.removeChild(script);
+      if (document.body.contains(script)) {
+        document.body.removeChild(script);
+      }
     };
   }, []);
 
@@ -68,15 +78,17 @@ export function GoogleSignIn() {
       });
 
       if (res.ok) {
-        // Redirect or update UI based on successful sign-in
-        window.location.href = '/dashboard';
-      } else {
-        console.error('Authentication failed');
-      }
+  // Redirect to the home page after successful sign-in
+  window.location.href = '/';
+} else {
+  console.error('Authentication failed');
+}
     } catch (error) {
       console.error('Error during authentication:', error);
     }
   };
 
-  return <div id="google-signin-button" className="ml-2"></div>;
+  return (
+    <div id="google-signin-button" className="flex justify-center"></div>
+  );
 }
