@@ -36,7 +36,7 @@ export function GoogleSignIn() {
     script.onload = () => {
       if (window.google) {
         window.google.accounts.id.initialize({
-          client_id: '620134045748-nmma6dputmh7tk3h4opdilpn4eh8i4hh.apps.googleusercontent.com',
+          client_id: process.env.GOOGLE_CLIENT_ID!,
           callback: handleCredentialResponse,
         });
 

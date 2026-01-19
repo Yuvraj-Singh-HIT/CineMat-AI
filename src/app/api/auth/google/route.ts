@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { OAuth2Client } from 'google-auth-library';
 import { cookies } from 'next/headers';
 
-const client = new OAuth2Client('620134045748-nmma6dputmh7tk3h4opdilpn4eh8i4hh.apps.googleusercontent.com');
+const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID!);
 
 export async function POST(request: Request) {
   try {
@@ -18,7 +18,7 @@ export async function POST(request: Request) {
     // Verify the Google ID token
     const ticket = await client.verifyIdToken({
       idToken: credential,
-      audience: '620134045748-nmma6dputmh7tk3h4opdilpn4eh8i4hh.apps.googleusercontent.com',
+      audience: process.env.GOOGLE_CLIENT_ID!,
     });
 
     const payload = ticket.getPayload();
